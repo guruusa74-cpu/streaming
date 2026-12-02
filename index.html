@@ -5041,19 +5041,8 @@ body{
 
       <!-- LEVEL 1: DAFTAR 100 CHAPTER (MUNCUL SAAT COVER / KARTU KOMIK DIKLIK) -->
       <div class="komik-chapter-list-panel" id="trollChapterListPanel">
-        <!-- FILTER RENTANG CHAPTER & PENCARIAN CEPAT -->
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:12px;background:#111111;border:3px solid #111111;box-shadow:4px 4px 0 #ffde00;">
-          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="trollRangeTabs">
-            <button type="button" class="webtoon-size-btn active" data-range="1-25">CH 01 – 25</button>
-            <button type="button" class="webtoon-size-btn" data-range="26-50">CH 26 – 50</button>
-            <button type="button" class="webtoon-size-btn" data-range="51-75">CH 51 – 75</button>
-            <button type="button" class="webtoon-size-btn" data-range="76-100">CH 76 – 100</button>
-            <button type="button" class="webtoon-size-btn" data-range="1-100">SEMUA (100)</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <input type="number" id="trollJumpChInput" min="1" max="100" placeholder="Ke Ch (1-100)..." style="padding:6px 10px;border:2px solid #fff;font-family:'Space Mono',monospace;font-weight:700;font-size:0.8rem;width:135px;" />
-            <button type="button" class="webtoon-size-btn" id="btnJumpChGo" style="background:#ff2e93;color:#fff;">BUKA ▶</button>
-          </div>
+        <div style="font-family:'Space Mono',monospace;font-weight:700;font-size:0.85rem;margin-bottom:12px;color:#111;">
+          📚 DAFTAR LENGKAP CHAPTER 01 – 100 — KLIK CHAPTER UNTUK LANGSUNG BACA LAYAR FULL:
         </div>
 
         <div id="trollChaptersContainer"></div>
@@ -6645,7 +6634,7 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
   }
 
   // Inisialisasi daftar chapter 1-25
-  renderChapterList(1, 25);
+  renderChapterList(1, 100);
 
   if (rangeTabs) {
     const btns = rangeTabs.querySelectorAll("button[data-range]");
