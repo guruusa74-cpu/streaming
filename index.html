@@ -641,137 +641,31 @@ body{
 .pill-film-v2:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
 #filmV2Section.is-open{max-height:250000px;}
 
-/* ============ KOMIK WEBTOON (nav pill + section + reader) ============ */
+/* ============ KOMIK WEBTOON (nav pill + section + fullscreen reader) ============ */
 .pill-komik{background:#ff2e93;color:#ffffff;}
 .pill-komik[aria-expanded="true"]{background:var(--yellow);color:#111111;box-shadow:4px 4px 0 var(--border);}
 .pill-komik:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
 #komikSection.is-open{max-height:600000px;}
 
-.webtoon-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px;
-  background: #111111;
-  color: #ffffff;
-  border: 3px solid #111111;
-  margin-bottom: 14px;
-  position: sticky;
-  top: 72px;
-  z-index: 30;
-  box-shadow: 4px 4px 0 #ffde00;
-}
-.webtoon-toolbar-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.webtoon-toolbar-title {
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #ffde00;
-}
-.webtoon-page-badge {
-  background: #ff2e93;
-  color: #ffffff;
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  font-size: 0.78rem;
-  padding: 4px 10px;
-  border: 2px solid #ffffff;
-}
-.webtoon-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.webtoon-size-btn {
-  background: #ffffff;
-  color: #111111;
-  border: 2px solid #111111;
-  padding: 5px 10px;
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  font-size: 0.75rem;
-  cursor: pointer;
-  box-shadow: 2px 2px 0 #ffde00;
-}
-.webtoon-size-btn.active {
-  background: #00e676;
-  color: #111111;
-  box-shadow: 2px 2px 0 #ffffff;
-}
-.webtoon-progress-track {
-  width: 100%;
-  height: 8px;
-  background: #333333;
-  border: 1px solid #ffffff;
-  margin-top: 6px;
-  overflow: hidden;
-}
-.webtoon-progress-bar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #00e676, #ffde00, #ff2e93);
-  transition: width 0.15s ease;
-}
-.webtoon-reader-viewport {
-  background: #0d0d0d;
-  border: 4px solid #111111;
-  box-shadow: 6px 6px 0 #111111;
-  max-height: 82vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0;
-}
-.webtoon-reader-viewport:fullscreen {
-  max-height: 100vh;
-  width: 100vw;
-  border: none;
-}
-.webtoon-strip {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  line-height: 0;
-  font-size: 0;
-  background: #111111;
-  transition: max-width 0.2s ease;
-}
-.webtoon-strip img.webtoon-panel-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  vertical-align: top;
-  user-select: none;
-}
-/* Cover utama komik utuh vertikal tanpa terpotong */
+/* Cover Komik Besar & Utuh (Tidak Terpotong) */
 #trollKomikCard .komik-cover-wrap {
   position: relative;
-  width: 125px;
-  min-width: 125px;
+  width: 260px;
+  max-width: 100%;
   height: auto !important;
   aspect-ratio: auto !important;
-  border: 3px solid #111111;
-  box-shadow: 4px 4px 0 #111111;
+  border: 4px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
   background: #111111;
   overflow: hidden;
   flex-shrink: 0;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  #trollKomikCard .komik-cover-wrap {
+    width: 100%;
+    max-width: 340px;
+  }
 }
 #trollKomikCard .komik-cover-wrap img {
   display: block;
@@ -779,6 +673,7 @@ body{
   height: auto !important;
   object-fit: contain !important;
 }
+
 .komik-chapter-list-panel {
   display: none;
   border-top: 4px solid #111111;
@@ -802,15 +697,14 @@ body{
   padding: 14px 16px;
   cursor: pointer;
   background: #ffffff;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, transform 0.1s ease;
   flex-wrap: wrap;
 }
 .komik-chapter-row:hover {
   background: #fff3b0;
 }
-.komik-chapter-item.chapter-open > .komik-chapter-row {
-  background: #ffde00;
-  border-bottom: 3px solid #111111;
+.komik-chapter-row:active {
+  transform: translate(2px, 2px);
 }
 .komik-chapter-left {
   display: flex;
@@ -823,14 +717,14 @@ body{
   color: #ffffff;
   font-family: 'Space Mono', monospace;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   padding: 6px 12px;
   border: 2px solid #111111;
   box-shadow: 2px 2px 0 #111111;
 }
 .komik-ch-title {
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: #111111;
 }
 .komik-ch-sub {
@@ -838,56 +732,146 @@ body{
   font-size: 0.78rem;
   color: #444444;
 }
-.komik-chapter-reader-body {
+
+/* ============ FULLSCREEN WEBTOON READER OVERLAY ============ */
+.webtoon-fs-modal {
   display: none;
-  padding: 16px;
-  background: #1a1a1a;
-}
-.komik-chapter-item.chapter-open > .komik-chapter-reader-body {
-  display: block !important;
-}
-.comic-cover-showcase {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding: 16px;
-  background: #fff9db;
-  border: 3px solid #111111;
-  box-shadow: 4px 4px 0 #111111;
-  margin-bottom: 16px;
-  align-items: center;
-}
-.comic-cover-big-wrap {
-  position: relative;
-  width: 160px;
-  flex-shrink: 0;
-  border: 3px solid #111111;
-  box-shadow: 4px 4px 0 #111111;
-  background: #111;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #0a0a0a;
+  z-index: 999999;
+  flex-direction: column;
   overflow: hidden;
 }
-.comic-cover-big-wrap img {
+.webtoon-fs-modal.is-active {
+  display: flex !important;
+}
+.webtoon-fs-header {
+  flex-shrink: 0;
+  background: #111111;
+  color: #ffffff;
+  border-bottom: 3px solid #ffde00;
+  padding: 10px 14px 8px 14px;
+  z-index: 10;
+}
+.webtoon-fs-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.webtoon-fs-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.webtoon-fs-title {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #ffde00;
+}
+.webtoon-page-badge {
+  background: #ff2e93;
+  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.76rem;
+  padding: 3px 9px;
+  border: 2px solid #ffffff;
+}
+.webtoon-fs-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.webtoon-fs-btn {
+  background: #ffde00;
+  color: #111111;
+  border: 2px solid #ffffff;
+  padding: 5px 11px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 800;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.webtoon-fs-btn.close-btn {
+  background: #ff2e93;
+  color: #ffffff;
+}
+.webtoon-progress-wrap {
+  margin-top: 8px;
+}
+.webtoon-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: #cccccc;
+  margin-bottom: 4px;
+}
+.webtoon-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #2b2b2b;
+  border: 2px solid #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+.webtoon-progress-bar {
+  height: 100%;
+  width: 1%;
+  background: linear-gradient(90deg, #00e676, #ffde00, #ff2e93);
+  transition: width 0.12s ease-out;
+}
+.webtoon-fs-viewport {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.webtoon-strip {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 0;
+  font-size: 0;
+  background: #111111;
+}
+.webtoon-strip img.webtoon-panel-img {
   display: block;
   width: 100%;
   height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+  user-select: none;
 }
-.comic-cover-details {
-  flex: 1;
-  min-width: 240px;
+.webtoon-fs-bottom-bar {
+  flex-shrink: 0;
+  background: #111111;
+  border-top: 2px solid #333333;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.comic-cover-details h3 {
-  font-size: 1.35rem;
-  font-weight: 900;
-  margin: 0 0 8px 0;
-  text-transform: uppercase;
-}
-.comic-cover-details p {
-  font-size: 0.92rem;
-  line-height: 1.55;
-  margin: 0 0 12px 0;
-  color: #222;
-}
-
 </style>
 </head>
 <body>
@@ -5025,26 +5009,26 @@ body{
       </div>
     </div>
 
-    <div class="sub-bar">▼ KLIK COVER / JUDUL KOMIK UNTUK MELIHAT DAFTAR CHAPTER, LALU KLIK CHAPTER UNTUK MEMBACA</div>
+    <div class="sub-bar">▼ KLIK COVER KOMIK UNTUK MELIHAT DAFTAR CHAPTER, LALU KLIK CHAPTER UNTUK BACA LAYAR PENUH</div>
 
     <!-- KARTU KOMIK: THE GAME'S GREATEST TROLL -->
     <div class="anime-series-card" id="trollKomikCard">
-      <!-- BARIS UTAMA KOMIK (COVER PENUH TIDAK TERPOTONG) -->
+      <!-- BARIS UTAMA KOMIK (COVER BESAR & UTUH TIDAK TERPOTONG) -->
       <div class="list-row" id="trollKomikToggleRow" style="align-items:center;">
         <div class="list-left" style="align-items:center;">
           <div class="komik-cover-wrap">
             <img id="trollKomikCoverThumb" alt="The Game's Greatest Troll Full Cover" />
-            <div class="cover-play-badge" style="background:#ff2e93;color:#fff;position:static;text-align:center;font-size:0.7rem;padding:4px 6px;border-top:2px solid #111;">🗯️ MANHWA</div>
+            <div class="cover-play-badge" style="background:#ff2e93;color:#fff;position:static;text-align:center;font-size:0.82rem;padding:6px 10px;border-top:3px solid #111;font-weight:800;">🗯️ MANHWA WEBTOON</div>
           </div>
           <div class="item-info">
             <span class="item-code" style="background:#ff2e93;color:#fff;">KOMIK WEBTOON • FULL COLOR • BAHASA INDONESIA</span>
-            <div class="item-title" style="font-size:1.3rem;">The Game’s Greatest Troll</div>
+            <div class="item-title" style="font-size:1.35rem;">The Game’s Greatest Troll</div>
             <div class="item-meta">
               <span class="meta-tag">GENRE: ACTION • FANTASY • VRMMO • COMEDY</span>
               <span class="meta-tag">TERSEDIA: 1 CHAPTER (96 HALAMAN JPG)</span>
               <span class="meta-tag" id="lastReadInfo_troll">Belum Dibaca</span>
             </div>
-            <p style="margin:8px 0 0 0;font-size:0.86rem;line-height:1.45;color:#333;max-width:680px;">
+            <p style="margin:8px 0 0 0;font-size:0.88rem;line-height:1.5;color:#333;max-width:680px;">
               Kisah pemain paling rusuh dan tak terduga di dunia game VRMMO yang membuat para ranker, guild raksasa, hingga sistem game kewalahan dengan aksi trolling jeniusnya!
             </p>
           </div>
@@ -5058,7 +5042,7 @@ body{
       <!-- LEVEL 1: DAFTAR CHAPTER (MUNCUL SAAT COVER / KARTU KOMIK DIKLIK) -->
       <div class="komik-chapter-list-panel" id="trollChapterListPanel">
         <div style="font-family:'Space Mono',monospace;font-weight:700;font-size:0.85rem;margin-bottom:10px;color:#111;">
-          📚 DAFTAR CHAPTER — KLIK CHAPTER DI BAWAH UNTUK MEMBUKA FOTO KOMIK:
+          📚 DAFTAR CHAPTER — KLIK CHAPTER UNTUK LANGSUNG BACA LAYAR FULL:
         </div>
 
         <!-- ITEM CHAPTER 01 -->
@@ -5073,44 +5057,7 @@ body{
             </div>
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="progress-pill" id="ch01StatusPill_troll" style="background:#ffffff;">PANEL 1 / 96</span>
-              <span class="open-btn-indicator" id="ch01OpenIndicator_troll" style="background:#00e676;color:#111;padding:6px 12px;border:2px solid #111;font-family:'Space Mono',monospace;font-weight:700;font-size:0.8rem;">BACA CHAPTER ▼</span>
-            </div>
-          </div>
-
-          <!-- LEVEL 2: ISI FOTO WEBTOON (MUNCUL SAAT CHAPTER 01 DIKLIK) -->
-          <div class="komik-chapter-reader-body" id="trollCh01ReaderBody">
-            <!-- TOOLBAR STICKY WEBTOON -->
-            <div class="webtoon-toolbar">
-              <div class="webtoon-toolbar-left">
-                <span class="webtoon-toolbar-title">📖 THE GAME'S GREATEST TROLL — CH. 01</span>
-                <span class="webtoon-page-badge" id="webtoonPageBadge_troll">PANEL 1 / 96 (1%)</span>
-              </div>
-              <div class="webtoon-controls">
-                <button type="button" class="webtoon-size-btn" data-width="600px">KECIL (600px)</button>
-                <button type="button" class="webtoon-size-btn active" data-width="800px">NORMAL (800px)</button>
-                <button type="button" class="webtoon-size-btn" data-width="100%">PENUH (100%)</button>
-                <button type="button" class="webtoon-size-btn" id="btnWebtoonFullscreen_troll" style="background:#ffde00;">⛶ LAYAR PENUH</button>
-              </div>
-              <div class="webtoon-progress-track">
-                <div class="webtoon-progress-bar" id="webtoonProgressBar_troll"></div>
-              </div>
-            </div>
-
-            <!-- VIEWPORT WEBTOON VERTIKAL (96 FOTO JPG) -->
-            <div class="webtoon-reader-viewport" id="webtoonViewport_troll">
-              <div class="webtoon-strip" id="webtoonStrip_troll"></div>
-            </div>
-
-            <!-- FOOTER KONTROL KOMIK -->
-            <div class="player-footer" style="margin-top:14px;">
-              <div class="footer-left">
-                <button class="btn-brutal" id="btnToggleRead_troll" type="button">✓ TANDAI CHAPTER 01 SUDAH DIBACA</button>
-                <button class="btn-brutal" id="btnScrollTop_troll" type="button">⬆ KEMBALI KE ATAS</button>
-              </div>
-              <div class="footer-right">
-                <a class="btn-brutal" href="https://raw.githubusercontent.com/guruusa74-cpu/streaming/main/komik/the-games-greatest-troll/cover.jpg" target="_blank" rel="noopener">DIRECT COVER JPG ↗</a>
-                <a class="btn-brutal" href="https://github.com/guruusa74-cpu/streaming/tree/main/komik/the-games-greatest-troll/ch01" target="_blank" rel="noopener">FOLDER GITHUB (96 JPG) ↗</a>
-              </div>
+              <span class="open-btn-indicator" id="ch01OpenIndicator_troll" style="background:#00e676;color:#111;padding:7px 14px;border:2px solid #111;font-family:'Space Mono',monospace;font-weight:800;font-size:0.82rem;box-shadow:3px 3px 0 #111;">⛶ BACA FULLSCREEN ▶</span>
             </div>
           </div>
         </div>
@@ -5118,6 +5065,42 @@ body{
     </div>
   </div>
 </section>
+
+<!-- ============ FULLSCREEN WEBTOON READER MODAL (MUNCUL SAAT CHAPTER DIKLIK) ============ -->
+<div class="webtoon-fs-modal" id="webtoonFsModal_troll" role="dialog" aria-modal="true" aria-label="Baca KomikThe Game's Greatest Troll Chapter 01">
+  <div class="webtoon-fs-header">
+    <div class="webtoon-fs-toprow">
+      <div class="webtoon-fs-title-wrap">
+        <span class="webtoon-fs-title">📖 THE GAME’S GREATEST TROLL — CH. 01</span>
+        <span class="webtoon-page-badge" id="webtoonPageBadge_troll">PANEL 1 / 96 (1%)</span>
+      </div>
+      <div class="webtoon-fs-actions">
+        <button type="button" class="webtoon-fs-btn" id="btnScrollTop_troll">⬆ ATAS</button>
+        <button type="button" class="webtoon-fs-btn close-btn" id="btnCloseWebtoonFs_troll">✕ TUTUP FULLSCREEN</button>
+      </div>
+    </div>
+    <!-- PROGRESS BAR BACA & MUAT GAMBAR -->
+    <div class="webtoon-progress-wrap">
+      <div class="webtoon-progress-meta">
+        <span id="webtoonReadPctLabel_troll">PROGRESS BACA: 1% (PANEL 1 / 96)</span>
+        <span id="webtoonLoadedCount_troll">GAMBAR: SIAP</span>
+      </div>
+      <div class="webtoon-progress-track">
+        <div class="webtoon-progress-bar" id="webtoonProgressBar_troll"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWPORT SCROLL VERTIKAL PENUH -->
+  <div class="webtoon-fs-viewport" id="webtoonViewport_troll">
+    <div class="webtoon-strip" id="webtoonStrip_troll"></div>
+  </div>
+
+  <div class="webtoon-fs-bottom-bar">
+    <button class="webtoon-fs-btn" id="btnToggleRead_troll" type="button">✓ TANDAI SUDAH DIBACA</button>
+    <button class="webtoon-fs-btn close-btn" id="btnCloseWebtoonFsBottom_troll" type="button">⬅ KEMBALI KE DAFTAR CHAPTER</button>
+  </div>
+</div>
 
 <!-- ============ TRENDING NOVELS ============ -->
 <section id="trending">
@@ -6548,24 +6531,26 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
   const coverThumb = document.getElementById("trollKomikCoverThumb");
   const openBtnIndicator = document.getElementById("openBtnIndicator_troll");
 
-  const ch01Item = document.getElementById("trollCh01Item");
   const ch01ToggleRow = document.getElementById("trollCh01ToggleRow");
-  const ch01OpenIndicator = document.getElementById("ch01OpenIndicator_troll");
   const ch01StatusPill = document.getElementById("ch01StatusPill_troll");
 
+  const fsModal = document.getElementById("webtoonFsModal_troll");
+  const btnCloseFs = document.getElementById("btnCloseWebtoonFs_troll");
+  const btnCloseFsBottom = document.getElementById("btnCloseWebtoonFsBottom_troll");
   const strip = document.getElementById("webtoonStrip_troll");
   const viewport = document.getElementById("webtoonViewport_troll");
   const pageBadge = document.getElementById("webtoonPageBadge_troll");
   const progressBar = document.getElementById("webtoonProgressBar_troll");
+  const readPctLabel = document.getElementById("webtoonReadPctLabel_troll");
+  const loadedCountLabel = document.getElementById("webtoonLoadedCount_troll");
   const readSummaryPill = document.getElementById("readSummaryPill_troll");
   const lastReadInfo = document.getElementById("lastReadInfo_troll");
   const btnToggleRead = document.getElementById("btnToggleRead_troll");
   const btnScrollTop = document.getElementById("btnScrollTop_troll");
-  const btnFullscreen = document.getElementById("btnWebtoonFullscreen_troll");
 
   if (!card) return;
 
-  // Tampilkan cover utuh (tidak terpotong) dari Data URI lalu upgrade ke GitHub HD
+  // Tampilkan cover besar & utuh dari Data URI lalu upgrade ke GitHub HD
   coverThumb.src = TROLL_COVER_DATA_URI;
   const hdImg = new Image();
   hdImg.onload = function() {
@@ -6574,17 +6559,25 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
   hdImg.src = TROLL_COVER_GH_URL;
 
   let rendered = false;
+  let loadedImagesCount = 0;
+
   window.ensureWebtoonLoaded = function() {
     if (rendered) return;
     rendered = true;
+    loadedImagesCount = 0;
+    loadedCountLabel.textContent = "MEMUAT PANEL: 0 / " + TROLL_PAGES.length;
     const frag = document.createDocumentFragment();
     TROLL_PAGES.forEach(function(item, idx) {
       const img = document.createElement("img");
       img.className = "webtoon-panel-img";
-      img.loading = idx < 4 ? "eager" : "lazy";
+      img.loading = idx < 6 ? "eager" : "lazy";
       img.decoding = "async";
       img.alt = "The Game's Greatest Troll Chapter 01 - Panel " + item.page;
       img.dataset.page = String(item.page);
+      img.onload = function() {
+        loadedImagesCount++;
+        loadedCountLabel.textContent = "PANEL TERMUAT: " + loadedImagesCount + " / " + TROLL_PAGES.length;
+      };
       img.src = item.rawUrl;
       img.onerror = function() {
         if (img.src !== item.pagesUrl) {
@@ -6600,16 +6593,10 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
   toggleRow.addEventListener("click", function() {
     const isChaptersOpen = card.classList.toggle("chapters-open");
     openBtnIndicator.textContent = isChaptersOpen ? "TUTUP CHAPTER ▲" : "LIHAT CHAPTER ▼";
-    if (!isChaptersOpen && ch01Item.classList.contains("chapter-open")) {
-      ch01Item.classList.remove("chapter-open");
-      ch01OpenIndicator.textContent = "BACA CHAPTER ▼";
-      ch01OpenIndicator.style.background = "#00e676";
-      ch01OpenIndicator.style.color = "#111";
-    }
     if (typeof showToast === "function") {
       showToast(
         isChaptersOpen
-          ? "Daftar chapter terbuka — klik Chapter 01 untuk membaca komik."
+          ? "Daftar chapter terbuka — klik Chapter 01 untuk baca layar penuh."
           : "Daftar chapter ditutup.",
         "info",
         "📚"
@@ -6617,51 +6604,57 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
     }
   });
 
-  // STEP 2: Klik Chapter 01 -> Baru munculkan 96 foto komiknya
+  function openFullscreenReader() {
+    window.ensureWebtoonLoaded();
+    fsModal.classList.add("is-active");
+    document.body.style.overflow = "hidden";
+    if (fsModal.requestFullscreen) {
+      fsModal.requestFullscreen().catch(function(){});
+    }
+    try {
+      history.pushState({ webtoonFullscreen: true }, "");
+    } catch (_) {}
+  }
+
+  function closeFullscreenReader() {
+    fsModal.classList.remove("is-active");
+    document.body.style.overflow = "";
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(function(){});
+    }
+  }
+
+  // STEP 2: Klik Chapter 01 -> Langsung buka Fullscreen Reader + Progress Bar
   ch01ToggleRow.addEventListener("click", function() {
-    const isReaderOpen = ch01Item.classList.toggle("chapter-open");
-    if (isReaderOpen) {
-      window.ensureWebtoonLoaded();
-      ch01OpenIndicator.textContent = "TUTUP FOTO ▲";
-      ch01OpenIndicator.style.background = "#ff2e93";
-      ch01OpenIndicator.style.color = "#fff";
-      if (typeof showToast === "function") {
-        showToast("Membuka 96 halaman JPG Chapter 01 dari Server Cloud Github...", "info", "🗯️");
-      }
-    } else {
-      ch01OpenIndicator.textContent = "BACA CHAPTER ▼";
-      ch01OpenIndicator.style.background = "#00e676";
-      ch01OpenIndicator.style.color = "#111";
+    openFullscreenReader();
+  });
+
+  btnCloseFs.addEventListener("click", function() {
+    closeFullscreenReader();
+  });
+  btnCloseFsBottom.addEventListener("click", function() {
+    closeFullscreenReader();
+  });
+
+  window.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && fsModal.classList.contains("is-active")) {
+      closeFullscreenReader();
     }
   });
 
-  // Tombol ukuran lebar komik (600px / 800px / 100%)
-  const sizeBtns = card.querySelectorAll(".webtoon-size-btn[data-width]");
-  sizeBtns.forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      sizeBtns.forEach(function(b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      strip.style.maxWidth = btn.getAttribute("data-width");
-    });
+  window.addEventListener("popstate", function() {
+    if (fsModal.classList.contains("is-active")) {
+      closeFullscreenReader();
+    }
   });
 
-  // Tombol Layar Penuh
-  if (btnFullscreen) {
-    btnFullscreen.addEventListener("click", function() {
-      if (!document.fullscreenElement) {
-        if (viewport.requestFullscreen) viewport.requestFullscreen();
-      } else {
-        if (document.exitFullscreen) document.exitFullscreen();
-      }
-    });
-  }
-
-  // Update indikator panel saat scroll
+  // Update Progress Bar & Indikator Panel saat di-scroll
   viewport.addEventListener("scroll", function() {
     const maxScroll = Math.max(1, viewport.scrollHeight - viewport.clientHeight);
     const pct = Math.min(100, Math.max(1, Math.round((viewport.scrollTop / maxScroll) * 100)));
     const currentPanel = Math.min(TROLL_PAGES.length, Math.max(1, Math.ceil((pct / 100) * TROLL_PAGES.length)));
     pageBadge.textContent = "PANEL " + currentPanel + " / " + TROLL_PAGES.length + " (" + pct + "%)";
+    readPctLabel.textContent = "PROGRESS BACA: " + pct + "% (PANEL " + currentPanel + " / " + TROLL_PAGES.length + ")";
     progressBar.style.width = pct + "%";
     ch01StatusPill.textContent = "PANEL " + currentPanel + " / " + TROLL_PAGES.length;
     if (pct >= 95 && !isMarkedRead) {
@@ -6679,13 +6672,11 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
     try { localStorage.setItem(STORAGE_KEY, val ? "1" : "0"); } catch (_) {}
     if (val) {
       btnToggleRead.textContent = "✓ CHAPTER 01 SUDAH DIBACA";
-      btnToggleRead.classList.add("primary");
       lastReadInfo.textContent = "✓ Chapter 01 Selesai Dibaca";
       readSummaryPill.textContent = "1 / 1 CHAPTER";
       ch01StatusPill.textContent = "✓ 96 / 96 DIBACA";
     } else {
-      btnToggleRead.textContent = "✓ TANDAI CHAPTER 01 SUDAH DIBACA";
-      btnToggleRead.classList.remove("primary");
+      btnToggleRead.textContent = "✓ TANDAI SUDAH DIBACA";
       lastReadInfo.textContent = "Belum Dibaca";
       readSummaryPill.textContent = "0 / 1 CHAPTER";
       ch01StatusPill.textContent = "PANEL 1 / 96";
