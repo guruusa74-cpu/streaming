@@ -760,6 +760,92 @@ body{
   vertical-align: top;
   user-select: none;
 }
+/* Cover utama komik utuh vertikal tanpa terpotong */
+#trollKomikCard .komik-cover-wrap {
+  position: relative;
+  width: 125px;
+  min-width: 125px;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  border: 3px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  background: #111111;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#trollKomikCard .komik-cover-wrap img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+.komik-chapter-list-panel {
+  display: none;
+  border-top: 4px solid #111111;
+  background: #fffdf5;
+  padding: 16px;
+}
+#trollKomikCard.chapters-open > .komik-chapter-list-panel {
+  display: block !important;
+}
+.komik-chapter-item {
+  border: 3px solid #111111;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #111111;
+  margin-bottom: 12px;
+}
+.komik-chapter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  background: #ffffff;
+  transition: background 0.15s ease;
+  flex-wrap: wrap;
+}
+.komik-chapter-row:hover {
+  background: #fff3b0;
+}
+.komik-chapter-item.chapter-open > .komik-chapter-row {
+  background: #ffde00;
+  border-bottom: 3px solid #111111;
+}
+.komik-chapter-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.komik-ch-badge {
+  background: #ff2e93;
+  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+}
+.komik-ch-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #111111;
+}
+.komik-ch-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  color: #444444;
+}
+.komik-chapter-reader-body {
+  display: none;
+  padding: 16px;
+  background: #1a1a1a;
+}
+.komik-chapter-item.chapter-open > .komik-chapter-reader-body {
+  display: block !important;
+}
 .comic-cover-showcase {
   display: flex;
   flex-wrap: wrap;
@@ -4939,85 +5025,93 @@ body{
       </div>
     </div>
 
-    <div class="sub-bar">▼ KLIK KOMIK DI BAWAH UNTUK MEMBUKA WEBTOON READER VERTIKAL (CHAPTER 01 • 96 GAMBAR JPG FULL HD)</div>
+    <div class="sub-bar">▼ KLIK COVER / JUDUL KOMIK UNTUK MELIHAT DAFTAR CHAPTER, LALU KLIK CHAPTER UNTUK MEMBACA</div>
 
     <!-- KARTU KOMIK: THE GAME'S GREATEST TROLL -->
-    <div class="anime-series-card anime-movie-card open" id="trollKomikCard">
-      <div class="list-row" id="trollKomikToggleRow">
-        <div class="list-left">
-          <div class="cover-thumb-wrap" style="height:115px;">
-            <img class="cover-thumb" id="trollKomikCoverThumb" alt="The Game's Greatest Troll Cover" style="object-fit:cover;height:100%;" />
-            <div class="cover-play-badge" style="background:#ff2e93;color:#fff;">🗯️ WEBTOON CH.01</div>
+    <div class="anime-series-card" id="trollKomikCard">
+      <!-- BARIS UTAMA KOMIK (COVER PENUH TIDAK TERPOTONG) -->
+      <div class="list-row" id="trollKomikToggleRow" style="align-items:center;">
+        <div class="list-left" style="align-items:center;">
+          <div class="komik-cover-wrap">
+            <img id="trollKomikCoverThumb" alt="The Game's Greatest Troll Full Cover" />
+            <div class="cover-play-badge" style="background:#ff2e93;color:#fff;position:static;text-align:center;font-size:0.7rem;padding:4px 6px;border-top:2px solid #111;">🗯️ MANHWA</div>
           </div>
           <div class="item-info">
-            <span class="item-code" style="background:#ff2e93;color:#fff;">KOMIK MANHWA • FULL COLOR • BAHASA INDONESIA</span>
-            <div class="item-title">The Game’s Greatest Troll — Chapter 01</div>
+            <span class="item-code" style="background:#ff2e93;color:#fff;">KOMIK WEBTOON • FULL COLOR • BAHASA INDONESIA</span>
+            <div class="item-title" style="font-size:1.3rem;">The Game’s Greatest Troll</div>
             <div class="item-meta">
-              <span class="meta-tag">ACTION • FANTASY • VRMMO • COMEDY</span>
-              <span class="meta-tag">96 PANEL JPG (18.46 MB • GITHUB CDN)</span>
-              <span class="meta-tag" id="lastReadInfo_troll">Siap Dibaca</span>
+              <span class="meta-tag">GENRE: ACTION • FANTASY • VRMMO • COMEDY</span>
+              <span class="meta-tag">TERSEDIA: 1 CHAPTER (96 HALAMAN JPG)</span>
+              <span class="meta-tag" id="lastReadInfo_troll">Belum Dibaca</span>
             </div>
+            <p style="margin:8px 0 0 0;font-size:0.86rem;line-height:1.45;color:#333;max-width:680px;">
+              Kisah pemain paling rusuh dan tak terduga di dunia game VRMMO yang membuat para ranker, guild raksasa, hingga sistem game kewalahan dengan aksi trolling jeniusnya!
+            </p>
           </div>
         </div>
         <div class="list-right">
-          <span class="progress-pill" id="readSummaryPill_troll">PANEL 1 / 96</span>
-          <span class="open-btn-indicator" id="openBtnIndicator_troll">TUTUP KOMIK ▲</span>
+          <span class="progress-pill" id="readSummaryPill_troll">0 / 1 CHAPTER</span>
+          <span class="open-btn-indicator" id="openBtnIndicator_troll">LIHAT CHAPTER ▼</span>
         </div>
       </div>
 
-      <!-- PANEL BACA WEBTOON -->
-      <div class="ep-player-panel">
-        <!-- SHOWCASE COVER KOMIK & SINOPSIS -->
-        <div class="comic-cover-showcase">
-          <div class="comic-cover-big-wrap">
-            <img id="trollKomikBigCover" alt="Cover Komik The Game's Greatest Troll" />
-          </div>
-          <div class="comic-cover-details">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-              <span class="meta-tag" style="background:#ffde00;font-weight:800;">★ MANHWA POPULER</span>
-              <span class="meta-tag" style="background:#00e676;font-weight:800;">CHAPTER 01 (96 JPG)</span>
-              <span class="meta-tag" style="background:#ffffff;font-weight:800;">DIUPLOAD DENGAN RUST 1.99.1</span>
+      <!-- LEVEL 1: DAFTAR CHAPTER (MUNCUL SAAT COVER / KARTU KOMIK DIKLIK) -->
+      <div class="komik-chapter-list-panel" id="trollChapterListPanel">
+        <div style="font-family:'Space Mono',monospace;font-weight:700;font-size:0.85rem;margin-bottom:10px;color:#111;">
+          📚 DAFTAR CHAPTER — KLIK CHAPTER DI BAWAH UNTUK MEMBUKA FOTO KOMIK:
+        </div>
+
+        <!-- ITEM CHAPTER 01 -->
+        <div class="komik-chapter-item" id="trollCh01Item">
+          <div class="komik-chapter-row" id="trollCh01ToggleRow">
+            <div class="komik-chapter-left">
+              <span class="komik-ch-badge">CHAPTER 01</span>
+              <div>
+                <div class="komik-ch-title">Chapter 01 — Bahasa Indonesia</div>
+                <div class="komik-ch-sub">96 Gambar JPG Full HD • 18.46 MB • Server Cloud Github</div>
+              </div>
             </div>
-            <h3>The Game’s Greatest Troll</h3>
-            <p>Kisah pemain paling rusuh dan tak terduga di dunia game VRMMO yang membuat para ranker, guild raksasa, hingga sistem game kewalahan dengan aksi trolling jeniusnya! Seluruh <strong>96 panel JPG Chapter 01</strong> dimuat langsung dari <strong>Server Cloud Github</strong> tanpa jeda antar-panel.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn-brutal primary" href="https://guruusa74-cpu.github.io/streaming/komik/the-games-greatest-troll/cover.jpg" target="_blank" rel="noopener">🖼️ LIHAT COVER HD (GITHUB) ↗</a>
-              <button class="btn-brutal" type="button" id="btnJumpStart_troll">⬇ MULAI BACA PANEL 1</button>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="progress-pill" id="ch01StatusPill_troll" style="background:#ffffff;">PANEL 1 / 96</span>
+              <span class="open-btn-indicator" id="ch01OpenIndicator_troll" style="background:#00e676;color:#111;padding:6px 12px;border:2px solid #111;font-family:'Space Mono',monospace;font-weight:700;font-size:0.8rem;">BACA CHAPTER ▼</span>
             </div>
           </div>
-        </div>
 
-        <!-- TOOLBAR STICKY WEBTOON -->
-        <div class="webtoon-toolbar">
-          <div class="webtoon-toolbar-left">
-            <span class="webtoon-toolbar-title">📖 CHAPTER 01 — BAHASA INDONESIA</span>
-            <span class="webtoon-page-badge" id="webtoonPageBadge_troll">PANEL 1 / 96 (1%)</span>
-          </div>
-          <div class="webtoon-controls">
-            <button type="button" class="webtoon-size-btn" data-width="600px">KECIL (600px)</button>
-            <button type="button" class="webtoon-size-btn active" data-width="800px">NORMAL (800px)</button>
-            <button type="button" class="webtoon-size-btn" data-width="100%">PENUH (100%)</button>
-            <button type="button" class="webtoon-size-btn" id="btnWebtoonFullscreen_troll" style="background:#ffde00;">⛶ LAYAR PENUH</button>
-          </div>
-          <div class="webtoon-progress-track">
-            <div class="webtoon-progress-bar" id="webtoonProgressBar_troll"></div>
-          </div>
-        </div>
+          <!-- LEVEL 2: ISI FOTO WEBTOON (MUNCUL SAAT CHAPTER 01 DIKLIK) -->
+          <div class="komik-chapter-reader-body" id="trollCh01ReaderBody">
+            <!-- TOOLBAR STICKY WEBTOON -->
+            <div class="webtoon-toolbar">
+              <div class="webtoon-toolbar-left">
+                <span class="webtoon-toolbar-title">📖 THE GAME'S GREATEST TROLL — CH. 01</span>
+                <span class="webtoon-page-badge" id="webtoonPageBadge_troll">PANEL 1 / 96 (1%)</span>
+              </div>
+              <div class="webtoon-controls">
+                <button type="button" class="webtoon-size-btn" data-width="600px">KECIL (600px)</button>
+                <button type="button" class="webtoon-size-btn active" data-width="800px">NORMAL (800px)</button>
+                <button type="button" class="webtoon-size-btn" data-width="100%">PENUH (100%)</button>
+                <button type="button" class="webtoon-size-btn" id="btnWebtoonFullscreen_troll" style="background:#ffde00;">⛶ LAYAR PENUH</button>
+              </div>
+              <div class="webtoon-progress-track">
+                <div class="webtoon-progress-bar" id="webtoonProgressBar_troll"></div>
+              </div>
+            </div>
 
-        <!-- VIEWPORT WEBTOON VERTIKAL -->
-        <div class="webtoon-reader-viewport" id="webtoonViewport_troll">
-          <div class="webtoon-strip" id="webtoonStrip_troll"></div>
-        </div>
+            <!-- VIEWPORT WEBTOON VERTIKAL (96 FOTO JPG) -->
+            <div class="webtoon-reader-viewport" id="webtoonViewport_troll">
+              <div class="webtoon-strip" id="webtoonStrip_troll"></div>
+            </div>
 
-        <!-- FOOTER KONTROL KOMIK -->
-        <div class="player-footer" style="margin-top:14px;">
-          <div class="footer-left">
-            <button class="btn-brutal" id="btnToggleRead_troll" type="button">✓ TANDAI CHAPTER 01 SUDAH DIBACA</button>
-            <button class="btn-brutal" id="btnScrollTop_troll" type="button">⬆ KEMBALI KE ATAS</button>
-          </div>
-          <div class="footer-right">
-            <a class="btn-brutal" href="https://raw.githubusercontent.com/guruusa74-cpu/streaming/main/komik/the-games-greatest-troll/cover.jpg" target="_blank" rel="noopener">DIRECT COVER JPG ↗</a>
-            <a class="btn-brutal" href="https://github.com/guruusa74-cpu/streaming/tree/main/komik/the-games-greatest-troll/ch01" target="_blank" rel="noopener">FOLDER GITHUB (96 JPG) ↗</a>
+            <!-- FOOTER KONTROL KOMIK -->
+            <div class="player-footer" style="margin-top:14px;">
+              <div class="footer-left">
+                <button class="btn-brutal" id="btnToggleRead_troll" type="button">✓ TANDAI CHAPTER 01 SUDAH DIBACA</button>
+                <button class="btn-brutal" id="btnScrollTop_troll" type="button">⬆ KEMBALI KE ATAS</button>
+              </div>
+              <div class="footer-right">
+                <a class="btn-brutal" href="https://raw.githubusercontent.com/guruusa74-cpu/streaming/main/komik/the-games-greatest-troll/cover.jpg" target="_blank" rel="noopener">DIRECT COVER JPG ↗</a>
+                <a class="btn-brutal" href="https://github.com/guruusa74-cpu/streaming/tree/main/komik/the-games-greatest-troll/ch01" target="_blank" rel="noopener">FOLDER GITHUB (96 JPG) ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -5273,7 +5367,7 @@ function toggleKomik(){
   const btn = document.getElementById('komikToggle');
   panel.classList.toggle('is-open', komikOpen);
   btn.setAttribute('aria-expanded', komikOpen ? 'true' : 'false');
-  if (komikOpen && window.ensureWebtoonLoaded) window.ensureWebtoonLoaded();
+  /* Foto komik baru dimuat saat Chapter diklik */
   showToast(komikOpen ? 'Komik Webtoon dibuka \u2014 The Game\u2019s Greatest Troll Ch.01 siap dibaca!' : 'Komik Webtoon ditutup.', 'info', komikOpen ? '🗯️' : '\u274C');
 }
 function toggleGohsEps(){
@@ -6452,8 +6546,13 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
   const card = document.getElementById("trollKomikCard");
   const toggleRow = document.getElementById("trollKomikToggleRow");
   const coverThumb = document.getElementById("trollKomikCoverThumb");
-  const bigCover = document.getElementById("trollKomikBigCover");
   const openBtnIndicator = document.getElementById("openBtnIndicator_troll");
+
+  const ch01Item = document.getElementById("trollCh01Item");
+  const ch01ToggleRow = document.getElementById("trollCh01ToggleRow");
+  const ch01OpenIndicator = document.getElementById("ch01OpenIndicator_troll");
+  const ch01StatusPill = document.getElementById("ch01StatusPill_troll");
+
   const strip = document.getElementById("webtoonStrip_troll");
   const viewport = document.getElementById("webtoonViewport_troll");
   const pageBadge = document.getElementById("webtoonPageBadge_troll");
@@ -6462,18 +6561,15 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
   const lastReadInfo = document.getElementById("lastReadInfo_troll");
   const btnToggleRead = document.getElementById("btnToggleRead_troll");
   const btnScrollTop = document.getElementById("btnScrollTop_troll");
-  const btnJumpStart = document.getElementById("btnJumpStart_troll");
   const btnFullscreen = document.getElementById("btnWebtoonFullscreen_troll");
 
   if (!card) return;
 
-  // Set cover dengan Data URI instan + upgrade ke GitHub HD jika online
+  // Tampilkan cover utuh (tidak terpotong) dari Data URI lalu upgrade ke GitHub HD
   coverThumb.src = TROLL_COVER_DATA_URI;
-  bigCover.src = TROLL_COVER_DATA_URI;
   const hdImg = new Image();
   hdImg.onload = function() {
     coverThumb.src = TROLL_COVER_GH_URL;
-    bigCover.src = TROLL_COVER_GH_URL;
   };
   hdImg.src = TROLL_COVER_GH_URL;
 
@@ -6485,7 +6581,7 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
     TROLL_PAGES.forEach(function(item, idx) {
       const img = document.createElement("img");
       img.className = "webtoon-panel-img";
-      img.loading = idx < 5 ? "eager" : "lazy";
+      img.loading = idx < 4 ? "eager" : "lazy";
       img.decoding = "async";
       img.alt = "The Game's Greatest Troll Chapter 01 - Panel " + item.page;
       img.dataset.page = String(item.page);
@@ -6500,13 +6596,43 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
     strip.appendChild(frag);
   };
 
-  // Load langsung saat halaman siap
-  window.ensureWebtoonLoaded();
-
+  // STEP 1: Klik Cover / Kartu Komik -> Munculkan / Tutup Daftar Chapter dulu
   toggleRow.addEventListener("click", function() {
-    const isOpen = card.classList.toggle("open");
-    openBtnIndicator.textContent = isOpen ? "TUTUP KOMIK ▲" : "BACA KOMIK ▼";
-    if (isOpen) window.ensureWebtoonLoaded();
+    const isChaptersOpen = card.classList.toggle("chapters-open");
+    openBtnIndicator.textContent = isChaptersOpen ? "TUTUP CHAPTER ▲" : "LIHAT CHAPTER ▼";
+    if (!isChaptersOpen && ch01Item.classList.contains("chapter-open")) {
+      ch01Item.classList.remove("chapter-open");
+      ch01OpenIndicator.textContent = "BACA CHAPTER ▼";
+      ch01OpenIndicator.style.background = "#00e676";
+      ch01OpenIndicator.style.color = "#111";
+    }
+    if (typeof showToast === "function") {
+      showToast(
+        isChaptersOpen
+          ? "Daftar chapter terbuka — klik Chapter 01 untuk membaca komik."
+          : "Daftar chapter ditutup.",
+        "info",
+        "📚"
+      );
+    }
+  });
+
+  // STEP 2: Klik Chapter 01 -> Baru munculkan 96 foto komiknya
+  ch01ToggleRow.addEventListener("click", function() {
+    const isReaderOpen = ch01Item.classList.toggle("chapter-open");
+    if (isReaderOpen) {
+      window.ensureWebtoonLoaded();
+      ch01OpenIndicator.textContent = "TUTUP FOTO ▲";
+      ch01OpenIndicator.style.background = "#ff2e93";
+      ch01OpenIndicator.style.color = "#fff";
+      if (typeof showToast === "function") {
+        showToast("Membuka 96 halaman JPG Chapter 01 dari Server Cloud Github...", "info", "🗯️");
+      }
+    } else {
+      ch01OpenIndicator.textContent = "BACA CHAPTER ▼";
+      ch01OpenIndicator.style.background = "#00e676";
+      ch01OpenIndicator.style.color = "#111";
+    }
   });
 
   // Tombol ukuran lebar komik (600px / 800px / 100%)
@@ -6537,7 +6663,7 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
     const currentPanel = Math.min(TROLL_PAGES.length, Math.max(1, Math.ceil((pct / 100) * TROLL_PAGES.length)));
     pageBadge.textContent = "PANEL " + currentPanel + " / " + TROLL_PAGES.length + " (" + pct + "%)";
     progressBar.style.width = pct + "%";
-    readSummaryPill.textContent = "PANEL " + currentPanel + " / " + TROLL_PAGES.length;
+    ch01StatusPill.textContent = "PANEL " + currentPanel + " / " + TROLL_PAGES.length;
     if (pct >= 95 && !isMarkedRead) {
       setReadState(true);
     }
@@ -6554,13 +6680,15 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
     if (val) {
       btnToggleRead.textContent = "✓ CHAPTER 01 SUDAH DIBACA";
       btnToggleRead.classList.add("primary");
-      lastReadInfo.textContent = "✓ Selesai Dibaca";
-      readSummaryPill.textContent = "96 / 96 DIBACA";
+      lastReadInfo.textContent = "✓ Chapter 01 Selesai Dibaca";
+      readSummaryPill.textContent = "1 / 1 CHAPTER";
+      ch01StatusPill.textContent = "✓ 96 / 96 DIBACA";
     } else {
       btnToggleRead.textContent = "✓ TANDAI CHAPTER 01 SUDAH DIBACA";
       btnToggleRead.classList.remove("primary");
-      lastReadInfo.textContent = "Siap Dibaca";
-      readSummaryPill.textContent = "PANEL 1 / 96";
+      lastReadInfo.textContent = "Belum Dibaca";
+      readSummaryPill.textContent = "0 / 1 CHAPTER";
+      ch01StatusPill.textContent = "PANEL 1 / 96";
     }
   }
   setReadState(isMarkedRead);
@@ -6571,10 +6699,6 @@ setTimeout(()=>showToast('SYSTEM_READY · Selamat datang di STREAMING ANIME! �
 
   btnScrollTop.addEventListener("click", function() {
     viewport.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  btnJumpStart.addEventListener("click", function() {
-    viewport.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
 </script>
